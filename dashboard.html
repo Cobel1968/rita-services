@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RITA Services - Dashboard</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:system-ui;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);min-height:100vh;padding:40px 20px}
+        .container{max-width:600px;margin:0 auto}
+        .card{background:#1e293b;border-radius:24px;padding:32px;border:1px solid #f59e0b20}
+        h1{color:#f59e0b;margin-bottom:24px}
+        .success{background:#22c55e20;color:#22c55e;padding:16px;border-radius:16px;margin-bottom:24px}
+        .info{background:#0f172a;padding:20px;border-radius:16px}
+        .info p{margin:12px 0;color:#cbd5e1}
+        .label{color:#64748b;font-size:12px}
+        .value{color:white;font-size:18px;font-weight:500}
+        button{background:#f59e0b;color:#0f172a;border:none;padding:12px 24px;border-radius:12px;font-weight:bold;cursor:pointer;margin-top:24px;width:100%}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>📱 RITA Dashboard</h1>
+            <div id="content"></div>
+        </div>
+    </div>
+    <script>
+        const data = localStorage.getItem('rita_tablet');
+        const container = document.getElementById('content');
+        if (data) {
+            const reg = JSON.parse(data);
+            container.innerHTML = `
+                <div class="success">✅ Tablette enregistrée - En attente d'activation</div>
+                <div class="info">
+                    <p><span class="label">ID TABLETTE</span><br><span class="value">${reg.tabletId}</span></p>
+                    <p><span class="label">VÉHICULE</span><br><span class="value">${reg.vehicleId}</span></p>
+                    <p><span class="label">CHAUFFEUR</span><br><span class="value">${reg.driverName}</span></p>
+                    <p><span class="label">TÉLÉPHONE</span><br><span class="value">${reg.phone}</span></p>
+                    <p><span class="label">ZONE</span><br><span class="value">${reg.zone}</span></p>
+                </div>
+                <p style="color:#f59e0b;text-align:center">📱 En attente d'activation par l'administrateur</p>
+                <button onclick="localStorage.clear();window.location.href='/enroll.html'">🔄 Nouvel enregistrement</button>
+            `;
+        } else {
+            container.innerHTML = `<div class="info"><p>Aucun tablette enregistré</p><button onclick="window.location.href='/enroll.html'">Enregistrer</button></div>`;
+        }
+    </script>
+</body>
+</html>

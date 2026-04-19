@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RITA Services - Enregistrement</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:system-ui;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+        .card{background:#1e293b;border-radius:24px;padding:32px;max-width:450px;width:100%;border:1px solid #f59e0b20}
+        h1{color:#f59e0b;text-align:center;margin-bottom:8px}
+        p{color:#94a3b8;text-align:center;margin-bottom:32px}
+        input,select{width:100%;padding:12px;margin-bottom:16px;background:#0f172a;border:1px solid #334155;border-radius:12px;color:white}
+        button{width:100%;padding:14px;background:#f59e0b;color:#0f172a;border:none;border-radius:12px;font-weight:bold;cursor:pointer}
+        .footer{text-align:center;margin-top:24px;color:#64748b;font-size:12px}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🚀 RITA Services</h1>
+        <p>Enregistrement de tablette</p>
+        <form id="registerForm">
+            <input type="text" id="tabletId" placeholder="ID Tablette" required>
+            <input type="text" id="vehicleId" placeholder="Immatriculation" required>
+            <input type="text" id="driverName" placeholder="Nom chauffeur" required>
+            <input type="tel" id="phone" placeholder="Téléphone" required>
+            <select id="zone">
+                <option>Yopougon</option><option>Plateau</option><option>Abobo</option><option>Cocody</option>
+            </select>
+            <button type="submit">✅ Enregistrer</button>
+        </form>
+        <div class="footer">🔒 Tablette verrouillée jusqu'à activation</div>
+    </div>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                tabletId: document.getElementById('tabletId').value,
+                vehicleId: document.getElementById('vehicleId').value,
+                driverName: document.getElementById('driverName').value,
+                phone: document.getElementById('phone').value,
+                zone: document.getElementById('zone').value,
+                status: 'pending',
+                registeredAt: new Date().toISOString()
+            };
+            localStorage.setItem('rita_tablet', JSON.stringify(data));
+            alert('✅ Tablette enregistrée ! En attente d\'activation par l\'administrateur.');
+            window.location.href = '/dashboard.html';
+        });
+    </script>
+</body>
+</html>
